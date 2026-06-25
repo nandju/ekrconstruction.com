@@ -60,9 +60,9 @@ export function QuoteBanner() {
             transition: "all 1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s",
           }}
         >
-          Transformer votre rêve de construire en{" "}
+          NOTRE VOCATION, C&apos;EST DE TRANSFORMER VOTRE RÊVE DE CONSTRUIRE EN UNE{" "}
           <span className="relative inline-block text-accent italic">
-            réalité
+            RÉALITÉ
             <span
               className="absolute -bottom-1 left-0 h-px bg-accent"
               style={{

@@ -18,12 +18,12 @@ export function Header() {
   }, [])
 
   const navItems = [
-    { label: "Accueil", href: "#accueil" },
-    { label: "À propos", href: "#a-propos" },
-    { label: "Services", href: "#services" },
-    { label: "Réalisations", href: "#realisations" },
-    { label: "Pourquoi nous", href: "#pourquoi" },
-    { label: "Contact", href: "#contact" },
+    { label: "Accueil", href: "/#accueil" },
+    { label: "À propos", href: "/a-propos" },
+    { label: "Services", href: "/services" },
+    { label: "Réalisations", href: "/realisations" },
+    { label: "Pourquoi nous", href: "/pourquoi-nous-choisir" },
+    { label: "Contact", href: "/contact" },
   ]
 
   return (
@@ -38,7 +38,7 @@ export function Header() {
       <div className="max-w-[1800px] mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center justify-between h-20 md:h-24">
           {/* Logo */}
-          <Link href="#accueil" className="relative group flex items-center gap-3">
+          <Link href="/#accueil" className="relative group flex items-center gap-3">
             <span className="relative h-11 w-11 md:h-12 md:w-12 overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-border shrink-0">
               <Image
                 src="/images/logo.jpg"
@@ -49,7 +49,7 @@ export function Header() {
                 priority
               />
             </span>
-            <span className="flex flex-col leading-none">
+            {/* <span className="flex flex-col leading-none">
               <span
                 className={cn(
                   "font-serif text-lg md:text-xl font-semibold tracking-[0.12em] transition-colors duration-300",
@@ -61,7 +61,7 @@ export function Header() {
               <span className="text-[0.6rem] md:text-xs tracking-[0.3em] uppercase text-accent font-medium">
                 Service
               </span>
-            </span>
+            </span> */}
           </Link>
 
           {/* Desktop Navigation */}
@@ -81,7 +81,7 @@ export function Header() {
           {/* CTA Button */}
           <div className="hidden lg:block">
             <Link
-              href="#contact"
+              href="/contact"
               className="group inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm tracking-[0.1em] uppercase text-primary-foreground bg-primary hover:bg-primary/90 transition-all duration-300 shadow-sm hover:shadow-md"
             >
               <span>Demander un devis</span>
@@ -147,7 +147,7 @@ export function Header() {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href="/contact"
             onClick={() => setIsMobileMenuOpen(false)}
             className="mt-6 rounded-md px-8 py-4 text-sm tracking-[0.1em] uppercase text-primary-foreground bg-primary"
             style={{

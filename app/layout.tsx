@@ -23,21 +23,25 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'EKR SERVICE CONSTRUCTION — Génie Civil Option Bâtiment',
+  metadataBase: new URL('https://ekrconstruction.com'),
+  title: {
+    default: 'EKR SERVICE CONSTRUCTION — Génie Civil Option Bâtiment à Abidjan',
+    template: '%s | EKR SERVICE CONSTRUCTION',
+  },
   description:
-    "EKR SERVICE CONSTRUCTION GÉNIE CIVIL OPTION BÂTIMENT conçoit, planifie et exécute vos projets de construction avec professionnalisme, précision et expertise. Plans 2D & 3D, devis, suivi de chantier et conseil en construction à Abidjan.",
+    "Entreprise de construction et génie civil à Abidjan. Plans de maison 2D et 3D, devis de construction, suivi de chantier, conseils en bâtiment et accompagnement de projets immobiliers en Côte d'Ivoire.",
   keywords: [
-    'construction',
-    'génie civil',
-    'bâtiment',
-    'plans 2D 3D',
-    'devis construction',
-    'suivi de chantier',
-    'Abidjan',
-    'Côte d\'Ivoire',
-    'EKR Service',
+    "Génie civil Côte d'Ivoire",
+    'Construction Abidjan',
+    'Plans de maison 3D',
+    'Plans de maison 2D',
+    'Devis de construction',
+    'Suivi de chantier',
+    "Bâtiment Côte d'Ivoire",
+    'Entreprise de construction Abidjan',
+    'EKR SERVICE CONSTRUCTION',
   ],
-  generator: 'v0.app',
+  generator: 'Next.js',
   icons: {
     icon: '/images/logo.jpg',
     apple: '/images/logo.jpg',
@@ -45,10 +49,45 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'EKR SERVICE CONSTRUCTION — Génie Civil Option Bâtiment',
     description:
-      'Nous concevons, planifions et exécutons vos projets de construction avec professionnalisme, précision et expertise.',
+      "Plans 2D/3D, devis quantitatif et estimatif, contrôle et suivi de chantier, conseils en construction et accompagnement immobilier à Abidjan.",
     type: 'website',
-    locale: 'fr_FR',
+    locale: 'fr_CI',
+    siteName: 'EKR SERVICE CONSTRUCTION',
+    images: ['/images/hero.png'],
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'EKR SERVICE CONSTRUCTION — Construction Abidjan',
+    description: "Entreprise de construction et génie civil en Côte d'Ivoire.",
+    images: ['/images/hero.png'],
+  },
+  alternates: {
+    canonical: '/',
+  },
+}
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: 'EKR SERVICE CONSTRUCTION GENIE CIVIL OPTION BÂTIMENT',
+  image: 'https://ekrconstruction.com/images/logo.jpg',
+  description:
+    "Entreprise de construction et génie civil à Abidjan spécialisée en plans 2D/3D, devis, suivi de chantier et conseils en bâtiment.",
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Abidjan',
+    addressCountry: "Côte d'Ivoire",
+  },
+  telephone: '+2250700025560',
+  email: 'ehuirufin2@gmail.com',
+  areaServed: "Côte d'Ivoire",
+  serviceType: [
+    'Plans de maison 2D et 3D',
+    'Devis quantitatif et estimatif',
+    'Contrôle et suivi des travaux',
+    'Conseils en construction',
+    'Accompagnement de projets immobiliers',
+  ],
 }
 
 export default function RootLayout({
@@ -59,6 +98,10 @@ export default function RootLayout({
   return (
     <html lang="fr" className="bg-background">
       <body className={`${dmSans.variable} ${cormorant.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
         {children}
         <Analytics />
       </body>
