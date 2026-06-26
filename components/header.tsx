@@ -10,36 +10,40 @@ export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50)
-    }
+    const handleScroll = () => setIsScrolled(window.scrollY > 50)
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  useEffect(() => {
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : ""
+    return () => { document.body.style.overflow = "" }
+  }, [isMobileMenuOpen])
+
   const navItems = [
-    { label: "Accueil", href: "/#accueil" },
-    { label: "À propos", href: "/a-propos" },
-    { label: "Services", href: "/services" },
+    { label: "Accueil",      href: "/#accueil" },
+    { label: "À propos",     href: "/a-propos" },
+    { label: "Services",     href: "/services" },
     { label: "Réalisations", href: "/realisations" },
-    { label: "Pourquoi nous", href: "/pourquoi-nous-choisir" },
-    { label: "Contact", href: "/contact" },
+    { label: "Pourquoi nous",href: "/pourquoi-nous-choisir" },
+    { label: "Contact",      href: "/contact" },
   ]
 
   return (
     <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-700 ease-out",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500",
         isScrolled
-          ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm"
+          ? "bg-background/95 backdrop-blur-md border-b border-border shadow-sm"
           : "bg-transparent"
       )}
     >
       <div className="max-w-[1800px] mx-auto px-6 md:px-12 lg:px-20">
         <div className="flex items-center justify-between h-20 md:h-24">
+
           {/* Logo */}
-          <Link href="/#accueil" className="relative group flex items-center gap-3">
-            <span className="relative h-11 w-11 md:h-12 md:w-12 overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-border shrink-0">
+          <Link href="/#accueil" className="flex items-center gap-3 shrink-0">
+            <span className="relative h-11 w-11 md:h-12 md:w-12 overflow-hidden rounded-md bg-white shadow-sm ring-1 ring-border">
               <Image
                 src="/images/logo.jpg"
                 alt="Logo EKR Service Construction"
@@ -49,11 +53,11 @@ export function Header() {
                 priority
               />
             </span>
-            {/* <span className="flex flex-col leading-none">
+            <span className="flex flex-col leading-none lg:hidden">
               <span
                 className={cn(
                   "font-serif text-lg md:text-xl font-semibold tracking-[0.12em] transition-colors duration-300",
-                  isScrolled ? "text-primary" : "text-foreground"
+                  isScrolled ? "text-primary" : "text-white"
                 )}
               >
                 EKR CONSTRUCTION
@@ -61,7 +65,7 @@ export function Header() {
               <span className="text-[0.6rem] md:text-xs tracking-[0.3em] uppercase text-accent font-medium">
                 Service
               </span>
-            </span> */}
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
@@ -70,7 +74,12 @@ export function Header() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="relative group text-sm tracking-[0.12em] uppercase text-muted-foreground hover:text-primary transition-colors duration-300"
+                className={cn(
+                  "relative group text-sm tracking-[0.12em] uppercase transition-colors duration-300",
+                  isScrolled
+                    ? "text-foreground hover:text-primary"
+                    : "text-white hover:text-accent"
+                )}
               >
                 {item.label}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-all duration-300 group-hover:w-full" />
@@ -78,88 +87,101 @@ export function Header() {
             ))}
           </nav>
 
-          {/* CTA Button */}
+          {/* CTA Button — desktop */}
           <div className="hidden lg:block">
             <Link
               href="/contact"
-              className="group inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm tracking-[0.1em] uppercase text-primary-foreground bg-primary hover:bg-primary/90 transition-all duration-300 shadow-sm hover:shadow-md"
+              className={cn(
+                "inline-flex items-center gap-2 rounded-md px-6 py-3 text-sm tracking-[0.1em] uppercase transition-all duration-300 shadow-sm hover:shadow-md",
+                isScrolled
+                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                  : "bg-accent text-primary hover:bg-accent/90"
+              )}
             >
               <span>Demander un devis</span>
-              <svg
-                className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
               </svg>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Burger — mobile */}
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden relative w-10 h-10 flex items-center justify-center"
-            aria-label="Ouvrir le menu"
+            className="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5"
+            aria-label={isMobileMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
           >
-            <div className="flex flex-col gap-1.5">
-              <span
-                className={cn(
-                  "w-6 h-px bg-foreground transition-all duration-300",
-                  isMobileMenuOpen && "rotate-45 translate-y-[4px]"
-                )}
-              />
-              <span
-                className={cn(
-                  "w-6 h-px bg-foreground transition-all duration-300",
-                  isMobileMenuOpen && "-rotate-45 -translate-y-[3px]"
-                )}
-              />
-            </div>
+            <span
+              className={cn(
+                "w-6 h-px transition-all duration-300",
+                isScrolled ? "bg-foreground" : "bg-white",
+                isMobileMenuOpen && "rotate-45 translate-y-[5px]"
+              )}
+            />
+            <span
+              className={cn(
+                "w-6 h-px transition-all duration-300",
+                isScrolled ? "bg-foreground" : "bg-white",
+                isMobileMenuOpen && "-rotate-45 -translate-y-[4px]"
+              )}
+            />
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu — plein écran, slide depuis la droite */}
       <div
         className={cn(
-          "lg:hidden fixed inset-0 bg-background transition-all duration-500 ease-out",
-          isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+          "lg:hidden fixed inset-x-0 top-20 md:top-24 bottom-0 z-40 transition-all duration-400",
+          isMobileMenuOpen ? "visible" : "invisible"
         )}
-        style={{ top: isScrolled ? "81px" : "80px" }}
       >
-        <nav className="flex flex-col items-center justify-center h-full gap-7 pb-20">
-          {navItems.map((item, index) => (
+        {/* Fond semi-transparent cliquable pour fermer */}
+        <div
+          className={cn(
+            "absolute inset-0 bg-primary/60 backdrop-blur-sm transition-opacity duration-400",
+            isMobileMenuOpen ? "opacity-100" : "opacity-0"
+          )}
+          onClick={() => setIsMobileMenuOpen(false)}
+        />
+
+        {/* Drawer */}
+        <aside
+          className={cn(
+            "absolute right-0 top-0 h-full w-[80vw] max-w-xs bg-primary flex flex-col justify-center px-8 py-10 gap-2 shadow-2xl transition-transform duration-400 ease-out",
+            isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+          )}
+        >
+          {navItems.map((item, i) => (
             <Link
               key={item.label}
               href={item.href}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-2xl font-serif tracking-[0.1em] text-foreground hover:text-accent transition-colors duration-300"
+              className="border-b border-white/15 py-4 font-serif text-xl tracking-[0.08em] text-white hover:text-accent transition-colors duration-200"
               style={{
-                transitionDelay: isMobileMenuOpen ? `${index * 50}ms` : "0ms",
-                transform: isMobileMenuOpen ? "translateY(0)" : "translateY(20px)",
                 opacity: isMobileMenuOpen ? 1 : 0,
-                transition: "all 0.5s ease-out",
+                transform: isMobileMenuOpen ? "translateX(0)" : "translateX(16px)",
+                transition: `opacity 0.4s ease ${i * 40}ms, transform 0.4s ease ${i * 40}ms`,
               }}
             >
               {item.label}
             </Link>
           ))}
+
           <Link
             href="/contact"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="mt-6 rounded-md px-8 py-4 text-sm tracking-[0.1em] uppercase text-primary-foreground bg-primary"
+            className="mt-8 rounded-md px-6 py-4 text-sm tracking-[0.1em] uppercase text-center text-primary bg-accent hover:bg-accent/90 transition-colors duration-200"
             style={{
-              transitionDelay: isMobileMenuOpen ? `${navItems.length * 50}ms` : "0ms",
-              transform: isMobileMenuOpen ? "translateY(0)" : "translateY(20px)",
               opacity: isMobileMenuOpen ? 1 : 0,
-              transition: "all 0.5s ease-out",
+              transform: isMobileMenuOpen ? "translateX(0)" : "translateX(16px)",
+              transition: `opacity 0.4s ease ${navItems.length * 40}ms, transform 0.4s ease ${navItems.length * 40}ms`,
             }}
           >
             Demander un devis
           </Link>
-        </nav>
+        </aside>
       </div>
     </header>
   )
