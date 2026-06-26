@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { ImageReveal } from "@/components/ui/image-reveal"
+import { cn } from "@/lib/utils"
 
 export function PortfolioSection() {
   const [isVisible, setIsVisible] = useState(false)
@@ -25,12 +26,12 @@ export function PortfolioSection() {
   }, [])
 
   const projects = [
-    { image: "/images/portfolio-1.png", title: "Maison moderne 3D", category: "Conception 3D", span: "md:col-span-2" },
+    { image: "/images/portfolio-1.png", title: "Maison moderne 3D", category: "Conception 3D", span: "md:col-span-3" },
     { image: "/images/portfolio-2.png", title: "Villa contemporaine", category: "Résidentiel", span: "" },
     { image: "/images/portfolio-3.png", title: "Chantier en cours", category: "Exécution", span: "" },
     { image: "/images/portfolio-4.png", title: "Immeuble résidentiel", category: "Bâtiment collectif", span: "" },
-    { image: "/images/portfolio-5.png", title: "Plans architecturaux", category: "Études & plans", span: "" },
-    { image: "/images/portfolio-6.png", title: "Suivi de chantier", category: "Supervision", span: "md:col-span-2" },
+    { image: "/images/portfolio-5.png", title: "Plans architecturaux", category: "Études & plans", span: "md:col-span-3" },
+    { image: "/images/portfolio-6.png", title: "Suivi de chantier", category: "Supervision", span: "md:col-span-3" },
   ]
 
   return (
@@ -76,26 +77,29 @@ export function PortfolioSection() {
           {projects.map((project, index) => (
             <div
               key={project.title}
-              className={`group relative overflow-hidden rounded-lg shadow-md ${project.span}`}
+              className={`group relative overflow-hidden rounded-xl bg-primary shadow-lg ring-1 ring-primary/10 ${project.span}`}
               style={{
                 opacity: isVisible ? 1 : 0,
                 transform: isVisible ? "translateY(0)" : "translateY(40px)",
                 transition: `all 0.8s cubic-bezier(0.16, 1, 0.3, 1) ${0.15 + index * 0.1}s`,
               }}
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-110">
+              <div className={cn(
+                "relative w-full overflow-hidden",
+                project.span ? "aspect-[4/3] md:aspect-[16/9]" : "aspect-[4/3]"
+              )}>
+                <div className="absolute inset-0 h-full w-full transition-transform duration-700 ease-out group-hover:scale-105">
                   <ImageReveal
                     src={project.image}
                     alt={project.title}
-                    className="object-cover"
-                    sizes="(max-width: 768px) 100vw, 40vw"
+                    className="h-full w-full object-cover object-center scale-[1.02] transition-transform duration-700 ease-out group-hover:scale-110"
+                    sizes={project.span ? "(max-width: 768px) 100vw, 66vw" : "(max-width: 768px) 100vw, 33vw"}
                     delay={index * 80}
                   />
                 </div>
 
                 {/* Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent opacity-70 group-hover:opacity-95 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-primary/95 via-primary/25 to-transparent opacity-75 group-hover:opacity-95 transition-opacity duration-500" />
 
                 {/* Content */}
                 <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
